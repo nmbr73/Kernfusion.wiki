@@ -46,40 +46,43 @@ A multi button control (`INPID_InputControl='MultiButtonControl'`) displays one 
 
 Besides of the general [AddInput attributes](AddInput_Attributes), there are the following control specific properties:
 
-- **MBTNC_AddButton** (string) Label of the button.
-- **MBTNCID_AddID** (string) if `LINKID_DataType` has been set to `"FuID"` then set the ID for this particular button here.
-- **MBTNC_Align** (string) Set to "Center", "Left" or "Right".
-- **MBTNC_AlphaSort**
-- **MBTNC_ButtonHeight** (int) Hight of the button in pixels (default is 26).
-- **MBTNCD_ButtonHeight**
-- **MBTNC_ButtonWidth**
-- **MBTNCD_ButtonWidth** (float) Button widths from 0.0 (hidden) and 1.0 (full width; do not try to make it any wider). In contrast to the control's *ICD_Width* this is the width of the button within this outer control.  If not set, then the buttons should auto-size to their label width.
-- **MBTNCD_ColdFromHot_H**
-- **MBTNCD_ColdFromHot_L**
-- **MBTNCD_ColdFromHot_S**
-- **MBTNCD_ColdFromHot_Opacity**
-- **MBTNC_ForceButtons**
-- **MBTNC_Height**
-- **MBTNC_NoIconScaling** (bool) Disable scaling of the icon to the full button size.
-- **MBTNC_Select**
-- **MBTNCID_SelectID**
-- **MBTNC_SetDisabled**
-- **MBTNCS_SetName**
-- **MBTNCS_SetToolTip**
-- **MBTNC_ShowBasicButton** (bool) ... is maybe just an old, today unused option?
-- **MBTNC_ShowName** (bool) Indicates if to show or hide the control's name as a label.
-- **MBTNC_StretchToFit** (bool) Set to `true` to stretch the buttons equally across the full control's width. Does only work if MBTNCD_ButtonWidth has not been set.
-- **MBTNC_ShowIcon** (bool) Enable/disable button's icon display.
-- **MBTNC_ShowLabel** (bool) Enable/disable button's text display.
-- **MBTNC_ShowName**
-- **MBTNC_ShowToolTip**
+- *MBTNC_Align* (string) Set to "Center", "Left" or "Right".
+- *MBTNC_AlphaSort*
+- *MBTNC_ButtonHeight* (int) Hight of the button in pixels (default is 26).
+- *MBTNCD_ButtonHeight*
+- *MBTNC_ButtonWidth*
+- *MBTNCD_ButtonWidth* (float) Button widths from 0.0 (hidden) and 1.0 (full width; do not try to make it any wider). In contrast to the control's *ICD_Width* this is the width of the button within this outer control. If not set, then the buttons auto-size to their label width; but that does look bad because there is no left or right padding. Does nothing if `MBTNC_StretchToFit` is set to `true`.
+- *MBTNCD_ColdFromHot_H*
+- *MBTNCD_ColdFromHot_L*
+- *MBTNCD_ColdFromHot_S*
+- *MBTNCD_ColdFromHot_Opacity*
+- *MBTNC_ForceButtons*
+- *MBTNC_Height*
+- *MBTNC_NoIconScaling* (bool) Disable scaling of the icon to the full button size.
+- *MBTNC_Select*
+- *MBTNCID_SelectID*
+- *MBTNC_SetDisabled*
+- *MBTNCS_SetName*
+- *MBTNCS_SetToolTip*
+- <del>**MBTNC_ShowBasicButton**</del> (bool) is maybe just an old, today unused option? It's said to have no effect, or to depend on the skin, or to maybe have some effect by hiding the button but not its label. But with all my attempts so far I see no difference.
+- *MBTNC_ShowName* (bool) Indicates if to show or hide the control's name as a label.
+- *MBTNC_StretchToFit* (bool) Set to `true` to stretch the buttons equally across the full control's width. Does only work if MBTNCD_ButtonWidth has not been set.
+- *MBTNC_ShowIcon* (bool) Enable/disable button's icon display.
+- *MBTNC_ShowLabel* (bool) Enable/disable button's text display.
+- *MBTNC_ShowName*
+- <del>**MBTNC_ShowToolTip**</del> (bool) Seems to have no effect, neither on control nor on button level.
 - **MBTNC_Tab**
+- **MBTNC_Type** (string) Set to `"Normal"`, `"Toggle"`, <del>`"TriState"`</del>, or `nil` - bit `nil` seems to be currently the only option that makes any sense. If `MBTNC_ForceButtons` is not set to `true`, then the `MBTNC_Type` is ignored and the buttons are shown as a ComboBoxControl with values starting from 0.
+  - **`nil`** In this case the buttons behave like a single select toggle buttons (like a group of radio buttons would do). So probably there is an option I don't know the name of yet and this option is the default option being enabled, when MBTNC_Type is not set. A click activates / enables the button and the previously enabled button gets deactivated. With the event you get the number of the activated button (counting from 0). The event is triggered on button release only (not on click). There is no additional event triggered for the other button that gets disabled in that moment. Clicking a button that was already active does trigger the activation event as if it was inactive before (so it cannot be determined easily if it was already enabled).
+  - **`"Normal"`** acts like a normal button control. Value is &gt;=1 (so numbering starts at 1) when button pressed, 0 when released. The events get triggered only when the button is release, so in this case you get an event with a value &gt;=1 immediately followed by a second event with the value being 0. Maybe better to just use standard ButtonControls directly in this case?!?
+  - <del>**`"Toggle"`**</del> In this case the buttons behave like multi select toggle buttons (like a group of checkboxes would do). Activate a button with a click and deactivate it with a second click. Multiple buttons can be active at the same time (activation does not deactivate the others as it is the case with `MBTNC_Type=nil`). The `"Toggle"` seems to work only for a maximum of two buttons. The buttons values are powers of two (1,2,4,8, etc). When multiple buttons are selected then the value is the bitwise combination of their values (3, if first and second button are enabled; 5 if the first and the third are enabled). SO far so good and makes sense, but when selecting the third button in conjunction with the second one, then thing start getting odd (activates and deactivates other buttons kind of randomly). Maybe better to not use this type for MultiButtonControls until someone can explain the exact behavior.
+  - <del>**`"TriState"`**</del> exist, but is not implemented. Looks as if it behaves like "Normal", but does i.e. send no events to trigger NotifyChanged.
+- *MBTNC_Width*
+
+Button level attributes:
+- **MBTNC_AddButton** (string) Label of the button.
 - **MBTNCS_ToolTip** (string) Tooltip text.
-- **MBTNC_Type** (string) Set to "Normal", "Toggle" or "TriState".
-  - *Normal* acts like a normal button control (value is 1 when button pressed, 0 when released) ... seems to not work in conjunction with `MBTNC_ForceButtons  = true`
-  - *Toggle* makes the button change it's state back with a second click instead of a press and release.
-  - *TriState* exist, but does behave exactly the same as 'Normal'
-- **MBTNC_Width**
+- *MBTNCID_AddID* (string) if `LINKID_DataType` has been set to `"FuID"` then set the ID for this particular button here.
 
 
 ... whereby this list must be split into the control and the particular button related properties!
