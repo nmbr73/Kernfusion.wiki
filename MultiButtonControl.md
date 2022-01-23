@@ -9,40 +9,81 @@ A multi button control (`INPID_InputControl='MultiButtonControl'`) displays one 
 ```lua
   MyMultiButton = self:AddInput("A Multi Button", "mbtn", {
 
+--   LINKID_DataType = "FuID",
+--   INPID_DefaultID = "Sample",
+
     LINKID_DataType     = "Number",
     INPID_InputControl  = "MultiButtonControl",
     INP_Default         = 1,
 
-    MBTNC_Type          = "Normal", -- Normal|Toggle|TriState
+  -- INP_DoNotifyChanged = true,
+  -- INP_Integer = false,
+  -- IC_NoLabel = true,
+  -- IC_NoReset = true,
+  -- CC_LabelPosition = "Horizontal",
+  -- INP_MaxScale = 1,
+  -- INP_Default = 0,
+  -- INP_MinScale = 0,
+  -- INP_MaxAllowed = 1,
+  -- INP_MinAllowed = 0,
+  -- LINKID_DataType = "Number",
+  -- LINKS_Name = "Source"
+
+    MBTNC_Type          = "Toggle", -- Normal|Toggle|TriState
+    MBTNC_ForceButtons  = true,
     MBTNC_StretchToFit  = true,
 
     { MBTNC_AddButton = "Archibald",  },
     { MBTNC_AddButton = "Lowry",      },
     { MBTNC_AddButton = "Buttle",     },
+
+    -- -- { CCS_AddString = "Tuttle" },
+    -- -- { CCS_AddString = "Kurzmann" },
+
   })
 ```
 
 
 Besides of the general [AddInput attributes](AddInput_Attributes), there are the following control specific properties:
 
+- **MBTNC_AddButton** (string) Label of the button.
+- **MBTNCID_AddID** (string) if `LINKID_DataType` has been set to `"FuID"` then set the ID for this particular button here.
+- **MBTNC_Align** (string) Set to "Center", "Left" or "Right".
+- **MBTNC_AlphaSort**
 - **MBTNC_ButtonHeight** (int) Hight of the button in pixels (default is 26).
-- **MBTNC_StretchToFit** (bool) Set to `true` to stretch the buttons equally across the full control's width. Does only work if MBTNCD_ButtonWidth has not been set.
-- **MBTNC_ShowName** (bool) Indicates if to show or hide the control's name as a label.
+- **MBTNCD_ButtonHeight**
+- **MBTNC_ButtonWidth**
+- **MBTNCD_ButtonWidth** (float) Button widths from 0.0 (hidden) and 1.0 (full width; do not try to make it any wider). In contrast to the control's *ICD_Width* this is the width of the button within this outer control.  If not set, then the buttons should auto-size to their label width.
+- **MBTNCD_ColdFromHot_H**
+- **MBTNCD_ColdFromHot_L**
+- **MBTNCD_ColdFromHot_S**
+- **MBTNCD_ColdFromHot_Opacity**
+- **MBTNC_ForceButtons**
+- **MBTNC_Height**
 - **MBTNC_NoIconScaling** (bool) Disable scaling of the icon to the full button size.
+- **MBTNC_Select**
+- **MBTNCID_SelectID**
+- **MBTNC_SetDisabled**
+- **MBTNCS_SetName**
+- **MBTNCS_SetToolTip**
+- **MBTNC_ShowBasicButton** (bool) ... is maybe just an old, today unused option?
+- **MBTNC_ShowName** (bool) Indicates if to show or hide the control's name as a label.
+- **MBTNC_StretchToFit** (bool) Set to `true` to stretch the buttons equally across the full control's width. Does only work if MBTNCD_ButtonWidth has not been set.
+- **MBTNC_ShowIcon** (bool) Enable/disable button's icon display.
+- **MBTNC_ShowLabel** (bool) Enable/disable button's text display.
+- **MBTNC_ShowName**
+- **MBTNC_ShowToolTip**
+- **MBTNC_Tab**
+- **MBTNCS_ToolTip** (string) Tooltip text.
 - **MBTNC_Type** (string) Set to "Normal", "Toggle" or "TriState".
-  - *Normal* acts like a normal button control (value is 1 when button pressed, 0 when released).
+  - *Normal* acts like a normal button control (value is 1 when button pressed, 0 when released) ... seems to not work in conjunction with `MBTNC_ForceButtons  = true`
   - *Toggle* makes the button change it's state back with a second click instead of a press and release.
   - *TriState* exist, but does behave exactly the same as 'Normal'
-- **MBTNC_Align** (string) Set to "Center", "Left" or "Right".
-- **MBTNC_ShowBasicButton** (bool) ... is maybe just an old, today unused option?
+- **MBTNC_Width**
 
-And for the buttons added to the control there are the following additional attributes:
 
-- **MBTNC_AddButton** (string) Label of the button.
-- **MBTNCD_ButtonWidth** (float) Button widths from 0.0 (hidden) and 1.0 (full width; do not try to make it any wider). In contrast to the control's *ICD_Width* this is the width of the button within this outer control.  If not set, then the buttons should auto-size to their label width.
-- **MBTNC_ShowLabel** (bool) Enable/disable button's text display.
-- **MBTNC_ShowIcon** (bool) Enable/disable button's icon display.
-- **MBTNCS_ToolTip** (string) Tooltip text.
+... whereby this list must be split into the control and the particular button related properties!
+
 
 
 > Note: The attributes related to icons (MBTNC_NoIconScaling, MBTNC_ShowLabel and MBTNC_ShowIcon) are probably pretty useless, as a Fuse can't add icons for a button (in contrast to the internal C++ API). The TriState option for MBTNC_Type has never been implemented.
