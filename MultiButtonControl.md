@@ -26,10 +26,9 @@ A multi button control (`INPID_InputControl='MultiButtonControl'`) displays one 
   -- INP_MinScale = 0,
   -- INP_MaxAllowed = 1,
   -- INP_MinAllowed = 0,
-  -- LINKID_DataType = "Number",
-  -- LINKS_Name = "Source"
+  -- LINKS_Name = "Foo"
 
-    MBTNC_Type          = "Toggle", -- Normal|Toggle|TriState
+    MBTNC_Type          = nil, -- nil|Normal|Toggle|TriState
     MBTNC_ForceButtons  = true,
     MBTNC_StretchToFit  = true,
 
@@ -71,7 +70,7 @@ Besides of the general [AddInput attributes](AddInput_Attributes), there are the
 - *MBTNC_ShowLabel* (bool) Enable/disable button's text display.
 - *MBTNC_ShowName*
 - <del>**MBTNC_ShowToolTip**</del> (bool) Seems to have no effect, neither on control nor on button level.
-- **MBTNC_Tab**
+- *MBTNC_Tab*
 - **MBTNC_Type** (string) Set to `"Normal"`, `"Toggle"`, <del>`"TriState"`</del>, or `nil` - bit `nil` seems to be currently the only option that makes any sense. If `MBTNC_ForceButtons` is not set to `true`, then the `MBTNC_Type` is ignored and the buttons are shown as a ComboBoxControl with values starting from 0.
   - **`nil`** In this case the buttons behave like a single select toggle buttons (like a group of radio buttons would do). So probably there is an option I don't know the name of yet and this option is the default option being enabled, when MBTNC_Type is not set. A click activates / enables the button and the previously enabled button gets deactivated. With the event you get the number of the activated button (counting from 0). The event is triggered on button release only (not on click). There is no additional event triggered for the other button that gets disabled in that moment. Clicking a button that was already active does trigger the activation event as if it was inactive before (so it cannot be determined easily if it was already enabled).
   - **`"Normal"`** acts like a normal button control. Value is &gt;=1 (so numbering starts at 1) when button pressed, 0 when released. The events get triggered only when the button is release, so in this case you get an event with a value &gt;=1 immediately followed by a second event with the value being 0. Maybe better to just use standard ButtonControls directly in this case?!?
