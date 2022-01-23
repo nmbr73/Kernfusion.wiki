@@ -49,4 +49,5 @@ And for the buttons added to the control there are the following additional attr
 
 > Todo: MBTNC_ShowBasicButton is said to have no effect, or to depend on the skin, or to maybe have some effect by hiding the button but not its label ... have to try that out in a current Fusion version.
 
-- Example: [MultiButtonControl.fuse](MultiButtonControl.fuse)
+Examples:
+- [Docs/MultiButtonControl.fuse](https://github.com/nmbr73/Kernfusion/blob/main/Fuses/Docs/MultiButtonControl.fuse)
