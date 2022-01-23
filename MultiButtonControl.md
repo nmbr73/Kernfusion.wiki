@@ -23,7 +23,7 @@ A multi button control (`INPID_InputControl='MultiButtonControl'`) displays one 
 ```
 
 
-Besides of the [General Attributes](GeneralAttributes), there are the following control specific properties:
+Besides of the general [AddInput attributes](AddInput_Attributes), there are the following control specific properties:
 
 - **MBTNC_ButtonHeight** (int) Hight of the button in pixels (default is 26).
 - **MBTNC_StretchToFit** (bool) Set to `true` to stretch the buttons equally across the full control's width. Does only work if MBTNCD_ButtonWidth has not been set.
