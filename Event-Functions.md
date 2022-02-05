@@ -6,6 +6,15 @@ Creating a Fuse is done by implementing different callback functions, which in t
 
 ...
 
+If you use a non-existing Icon ID for `REGS_IconID`, then the first three characters of the `REGS_OpIconString` are used as an Icon in the 'Effects' Pane and the 'Select Tool' window. But it's in green instead of the usual gray and the icon is not shown in the about dialog or if you enable 'Show Tile Picture' in the composition.
+
+Works:
+- Icons.Tools.Icons.Loader
+
+Does not work:
+- Icons.Tools.Icons.Layout
+
+
 ## `Create()`
 
 ...
@@ -41,5 +50,3 @@ Not called if REG_NoPreCalcProcess is true.
 
 - [Creating Fuses](https://www.steakunderwater.com/VFXPedia/96.0.243.189/index3e69.html?title=Eyeon:Script/Reference/Applications/Fuse/Creating_Fuses) articel on VFXPedia.
 - [Debug fuse](https://www.steakunderwater.com/VFXPedia/96.0.243.189/images/Debug.Fuse) by Stefan Ihringer, stefan@bildfehler.de
-
-
